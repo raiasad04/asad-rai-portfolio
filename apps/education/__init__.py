@@ -1,0 +1,1 @@
+"""Academic education timeline application."""

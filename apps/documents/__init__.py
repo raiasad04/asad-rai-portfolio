@@ -1,0 +1,1 @@
+"""Centralized document management application."""

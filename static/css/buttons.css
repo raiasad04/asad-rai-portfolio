@@ -1,0 +1,167 @@
+/* ==========================================================================
+   REUSABLE GLASSMORPHISM & NEON BUTTON SYSTEM
+   Variants: primary, secondary, outline, download, icon, social
+   ========================================================================== */
+
+.btn {
+  --btn-border: rgba(109, 40, 217, 0.42);
+  --btn-bg: rgba(18, 18, 26, 0.72);
+  --btn-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.7), 0 0 18px -8px var(--accent-purple-glow);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.45rem;
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--text-primary);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base),
+    color var(--transition-fast);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.btn svg,
+.btn i {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-purple-bright);
+  box-shadow:
+    0 12px 28px -10px rgba(0, 0, 0, 0.8),
+    0 0 26px -4px var(--accent-purple-glow),
+    inset 0 0 0 1px rgba(57, 255, 20, 0.22);
+}
+
+.btn:hover::before {
+  transform: translateX(120%);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Primary CTA — Electric Purple Glass + Neon Green Hover Highlight */
+.btn--primary {
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.88), rgba(76, 29, 149, 0.82));
+  border-color: rgba(139, 92, 246, 0.72);
+  box-shadow: 0 10px 28px -8px rgba(109, 40, 217, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.96), rgba(109, 40, 217, 0.9));
+  border-color: var(--accent-green);
+  box-shadow:
+    0 12px 32px -6px rgba(109, 40, 217, 0.72),
+    0 0 18px -4px var(--accent-green-glow);
+}
+
+/* Secondary Glass CTA */
+.btn--secondary {
+  background: rgba(18, 18, 26, 0.78);
+  border-color: rgba(109, 40, 217, 0.36);
+}
+
+.btn--secondary:hover {
+  background: rgba(109, 40, 217, 0.2);
+  color: #fff;
+}
+
+/* Outline CTA */
+.btn--outline {
+  background: transparent;
+  border-color: rgba(109, 40, 217, 0.48);
+  color: #E4E4E7;
+}
+
+.btn--outline:hover {
+  background: rgba(109, 40, 217, 0.18);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+/* Download CTA — Subtle Neon Green Accent */
+.btn--download {
+  background: rgba(57, 255, 20, 0.08);
+  border-color: rgba(57, 255, 20, 0.38);
+  color: var(--accent-green);
+}
+
+.btn--download:hover {
+  background: rgba(57, 255, 20, 0.16);
+  border-color: var(--accent-green);
+  color: #fff;
+  box-shadow: 0 10px 26px -8px var(--accent-green-glow), 0 0 16px -4px var(--accent-purple-glow);
+}
+
+/* Compact size */
+.btn--sm {
+  padding: 0.54rem 0.95rem;
+  min-height: 36px;
+  font-size: 0.82rem;
+  border-radius: var(--radius-xs);
+}
+
+/* Square Icon Button */
+.btn--icon {
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  border-radius: var(--radius-sm);
+}
+
+/* Circular Social Button */
+.btn--social {
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: rgba(18, 18, 26, 0.72);
+  border-color: rgba(109, 40, 217, 0.35);
+  color: var(--text-secondary);
+}
+
+.btn--social:hover {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+  background: rgba(109, 40, 217, 0.22);
+}

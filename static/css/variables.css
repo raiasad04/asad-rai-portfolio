@@ -1,0 +1,62 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — Centralized Brand, Palette, Typography & Motion
+   Change colors, fonts, radii, or timing here to update the entire site.
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette (Exact Spec) */
+  --bg-obsidian: #08080C;
+  --bg-obsidian-elevated: #0E0E15;
+  --bg-card: #12121A;
+  --bg-card-glass: rgba(18, 18, 26, 0.72);
+  --bg-glass-strong: rgba(12, 12, 18, 0.84);
+
+  --accent-purple: #6D28D9;
+  --accent-purple-bright: #8B5CF6;
+  --accent-purple-soft: rgba(109, 40, 217, 0.16);
+  --accent-purple-glow: rgba(109, 40, 217, 0.45);
+
+  --accent-green: #39FF14;
+  --accent-green-soft: rgba(57, 255, 20, 0.12);
+  --accent-green-glow: rgba(57, 255, 20, 0.35);
+
+  --text-primary: #F5F5F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+
+  --border-subtle: rgba(109, 40, 217, 0.25);
+  --border-hover: rgba(139, 92, 246, 0.65);
+  --border-glass: rgba(255, 255, 255, 0.06);
+  --border-green: rgba(57, 255, 20, 0.4);
+
+  /* Status Colors */
+  --status-success: #39FF14;
+  --status-warning: #F59E0B;
+  --status-danger: #EF4444;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --navbar-height: 74px;
+  --section-pad-y: clamp(4.5rem, 8vw, 7rem);
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows & Elevation */
+  --shadow-card: 0 18px 44px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-purple: 0 0 32px rgba(109, 40, 217, 0.28);
+  --shadow-green: 0 0 24px rgba(57, 255, 20, 0.22);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-smooth);
+  --transition-base: 300ms var(--ease-smooth);
+  --transition-slow: 520ms var(--ease-smooth);
+}

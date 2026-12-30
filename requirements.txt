@@ -1,0 +1,25 @@
+# Core Framework
+Django==5.1.8
+djangorestframework==3.15.2
+django-cors-headers==4.6.0
+django-csp==3.8
+django-axes==7.0.2
+
+# Database
+psycopg[binary]==3.2.6
+dj-database-url==2.3.0
+
+# Environment & Configuration
+python-decouple==3.8
+python-dotenv==1.1.0
+
+# Images & Documents
+Pillow==11.1.0
+pypdfium2==4.30.1
+
+# Security & Production Server
+gunicorn==23.0.0
+whitenoise==6.9.0
+
+# Optional: File MIME verification (falls back cleanly to signature checks if libmagic unavailable on Windows)
+# python-magic==0.4.27

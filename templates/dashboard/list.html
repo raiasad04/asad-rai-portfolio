@@ -1,0 +1,87 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}{{ config.title }} — Portfolio CMS{% endblock %}
+
+{% block content %}
+<header class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">{{ config.title }}</h1>
+    <p class="dash-page-sub">Create, edit, publish, reorder, or remove {{ config.title|lower }}.</p>
+  </div>
+  <a href="{% url 'dashboard:module_create' module_key %}" class="btn btn--primary btn--sm">
+    <i data-lucide="plus"></i><span>Add {{ config.singular }}</span>
+  </a>
+</header>
+
+<div class="glass-card dash-table-card">
+  <div class="dash-table-toolbar">
+    <form method="get" class="dash-search-form">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search {{ config.title|lower }}..." class="dash-input" aria-label="Search">
+      <button type="submit" class="btn btn--secondary btn--sm">Search</button>
+    </form>
+    <span style="font-size: 0.82rem; color: var(--text-secondary);">{{ rows|length }} record{{ rows|length|pluralize }}</span>
+  </div>
+
+  <div class="dash-table-wrap">
+    <table class="dash-table">
+      <thead>
+        <tr>
+          {% for header in column_headers %}
+            <th>{{ header }}</th>
+          {% endfor %}
+          {% if config.has_publish %}<th>Status</th>{% endif %}
+          {% if config.has_order %}<th>Order</th>{% endif %}
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for cell in row.cells %}
+            <td>{{ cell }}</td>
+          {% endfor %}
+          {% if config.has_publish %}
+            <td>
+              <form method="post" action="{% url 'dashboard:module_toggle' module_key row.obj.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="badge {% if row.is_published %}badge--green{% else %}badge--muted{% endif %}" style="cursor: pointer;">
+                  {% if row.is_published %}Published{% else %}Draft{% endif %}
+                </button>
+              </form>
+            </td>
+          {% endif %}
+          {% if config.has_order %}
+            <td>
+              <form method="post" action="{% url 'dashboard:module_reorder' module_key row.obj.pk %}" class="order-form">
+                {% csrf_token %}
+                <input type="number" name="display_order" value="{{ row.display_order }}" min="0" class="order-input" aria-label="Display order">
+                <button type="submit" class="btn btn--outline btn--sm" style="padding: 0.25rem 0.5rem; min-height: 28px;">Set</button>
+              </form>
+            </td>
+          {% endif %}
+          <td>
+            <div class="dash-actions-cell">
+              {% if row.doc_slug %}
+                <a href="{% url 'documents:view' row.doc_slug %}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" title="Preview">
+                  <i data-lucide="eye"></i>
+                </a>
+                <a href="{% url 'documents:download' row.doc_slug %}" class="btn btn--download btn--sm" title="Download">
+                  <i data-lucide="download"></i>
+                </a>
+              {% endif %}
+              <a href="{% url 'dashboard:module_edit' module_key row.obj.pk %}" class="btn btn--secondary btn--sm">Edit</a>
+              <a href="{% url 'dashboard:module_delete' module_key row.obj.pk %}" class="btn btn--outline btn--sm" style="border-color: rgba(239,68,68,0.45); color: #FCA5A5;">Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="10" style="text-align: center; padding: 2.5rem; color: var(--text-secondary);">
+            No records found. Click "Add {{ config.singular }}" to create one.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

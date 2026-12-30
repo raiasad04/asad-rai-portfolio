@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+  {% include "portfolio/partials/navbar.html" %}
+
+  <main id="main-content">
+    {% include "portfolio/partials/hero.html" %}
+    {% include "portfolio/partials/experience.html" %}
+    {% include "portfolio/partials/internships.html" %}
+    {% include "portfolio/partials/achievements.html" %}
+    {% include "portfolio/partials/certificates.html" %}
+    {% include "portfolio/partials/education.html" %}
+    {% include "portfolio/partials/contact.html" %}
+  </main>
+
+  {% include "portfolio/partials/footer.html" %}
+  {% include "portfolio/partials/whatsapp_button.html" %}
+  {% include "portfolio/partials/document_modal.html" %}
+
+  {% if messages %}
+    <div class="toast-region" aria-live="polite">
+      {% for message in messages %}
+        <div class="toast {% if message.tags == 'error' %}toast--error{% endif %}" role="status">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Confirm Delete — Portfolio CMS{% endblock %}
+
+{% block content %}
+<div class="glass-card dash-form-card" style="max-width: 560px;">
+  <h1 class="dash-page-title" style="margin-bottom: 0.6rem;">Confirm Deletion</h1>
+  <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+    Are you sure you want to permanently delete <strong>{{ obj }}</strong> from {{ config.title }}? This action cannot be undone.
+  </p>
+  <form method="post" style="display: flex; gap: 0.75rem;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn--primary" style="background: rgba(239, 68, 68, 0.85); border-color: #EF4444;">
+      Delete Permanently
+    </button>
+    <a href="{% url 'dashboard:module_list' module_key %}" class="btn btn--outline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

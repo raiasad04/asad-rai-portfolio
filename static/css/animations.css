@@ -1,0 +1,109 @@
+/* ==========================================================================
+   KEYFRAME ANIMATIONS, REDUCED-MOTION & SCROLL REVEAL STATES
+   ========================================================================== */
+
+@keyframes orbitSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitCounterCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes orbitSpinCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes orbitCounterCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes portraitGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(139, 92, 246, 0.45),
+      0 0 0 6px rgba(109, 40, 217, 0.08),
+      0 0 54px -6px rgba(109, 40, 217, 0.62),
+      0 0 26px -10px rgba(57, 255, 20, 0.34);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(139, 92, 246, 0.68),
+      0 0 0 10px rgba(109, 40, 217, 0.12),
+      0 0 72px -4px rgba(109, 40, 217, 0.78),
+      0 0 36px -8px rgba(57, 255, 20, 0.5);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.78; }
+}
+
+@keyframes fabFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes scrollWheel {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 12px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Fallback CSS reveal class used if GSAP fails to load or on reduced motion */
+.reveal-item {
+  transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth);
+}
+
+.js-animate .reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.js-animate .reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessibility: honor user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .orbit-layer,
+  .orbit-pill-inner,
+  .hero-aura,
+  .hero-portrait-frame,
+  .whatsapp-fab,
+  .status-dot,
+  .scroll-cue-mouse::after {
+    animation: none !important;
+  }
+
+  .js-animate .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

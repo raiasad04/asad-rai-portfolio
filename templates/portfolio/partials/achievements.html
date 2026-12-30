@@ -1,0 +1,81 @@
+<section id="achievements" class="section" aria-labelledby="achievements-heading">
+  <div class="container">
+    <header class="section-header reveal-item">
+      <span class="section-eyebrow"><i data-lucide="award"></i> Milestones &amp; Honors</span>
+      <h2 id="achievements-heading" class="section-title">Achievements &amp; <span class="accent">Highlights</span></h2>
+      <p class="section-subtitle">Strictly evidence-based academic metrics, verified credentials, and formal recognitions.</p>
+    </header>
+
+    <!-- Factual Snapshot Derived Directly from Database Records -->
+    <div class="highlights-grid">
+      <div class="glass-card highlight-card reveal-item">
+        <div class="highlight-value">{{ verified_highlights.certificates_count }}</div>
+        <div class="highlight-label">Verified Certificates</div>
+        <div class="highlight-sub">Original Files Attached</div>
+      </div>
+      {% if verified_highlights.primary_cgpa %}
+      <div class="glass-card highlight-card reveal-item">
+        <div class="highlight-value">{{ verified_highlights.primary_cgpa|slice:":4" }}</div>
+        <div class="highlight-label">BS RS &amp; GIS CGPA</div>
+        <div class="highlight-sub">{{ verified_highlights.primary_institution }}</div>
+      </div>
+      {% endif %}
+      <div class="glass-card highlight-card reveal-item">
+        <div class="highlight-value">{{ verified_highlights.internships_count }}</div>
+        <div class="highlight-label">Verified Internship{% if verified_highlights.internships_count != 1 %}s{% endif %}</div>
+        <div class="highlight-sub">Documented Completion</div>
+      </div>
+      <div class="glass-card highlight-card reveal-item">
+        <div class="highlight-value">{{ verified_highlights.skills_count }}</div>
+        <div class="highlight-label">Tracked Technical Skills</div>
+        <div class="highlight-sub">GIS &bull; Python &bull; AI</div>
+      </div>
+    </div>
+
+    {% if achievements %}
+    <div class="achievements-grid">
+      {% for item in achievements %}
+      <article class="glass-card achievement-card reveal-item">
+        {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.title }}" class="achievement-img" loading="lazy">
+        {% endif %}
+        <div class="timeline-meta">
+          <span class="badge badge--green">{{ item.get_category_display }}</span>
+          {% if item.date_awarded %}
+            <span class="badge badge--mono">{{ item.date_awarded|date:"M Y" }}</span>
+          {% endif %}
+        </div>
+        <h3 class="internship-title" style="font-size: 1.15rem;">{{ item.title }}</h3>
+        {% if item.organization %}
+          <p class="internship-org" style="margin-bottom: 0;">{{ item.organization }}</p>
+        {% endif %}
+        {% if item.description %}
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">{{ item.description }}</p>
+        {% endif %}
+        {% if item.related_document and item.related_document.is_public %}
+          <div class="card-actions" style="margin-top: auto;">
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              data-doc-view="{% url 'documents:view' item.related_document.slug %}"
+              data-doc-download="{% url 'documents:download' item.related_document.slug %}"
+              data-doc-title="{{ item.title }}"
+              data-doc-subtitle="{{ item.organization }}"
+              data-doc-type="{{ item.related_document.file_extension|cut:'.' }}"
+            >
+              <i data-lucide="eye"></i>
+              <span>View Proof</span>
+            </button>
+          </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="empty-state reveal-item">
+        <i data-lucide="sparkles"></i>
+        <p><strong>No unverified awards are displayed.</strong> Additional gold medals, academic awards, competitions, and research honors can be published anytime directly from the Admin Dashboard once supporting records are uploaded.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

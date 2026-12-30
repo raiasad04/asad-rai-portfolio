@@ -1,0 +1,60 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Contact Messages — Portfolio CMS{% endblock %}
+
+{% block content %}
+<header class="dash-topbar">
+  <div>
+    <h1 class="dash-page-title">Contact Messages</h1>
+    <p class="dash-page-sub">Messages securely submitted via your public portfolio contact form.</p>
+  </div>
+  <div style="display: flex; gap: 0.5rem;">
+    <a href="?filter=all" class="filter-pill {% if filter_state == 'all' %}is-active{% endif %}">Inbox</a>
+    <a href="?filter=unread" class="filter-pill {% if filter_state == 'unread' %}is-active{% endif %}">Unread</a>
+    <a href="?filter=archived" class="filter-pill {% if filter_state == 'archived' %}is-active{% endif %}">Archived</a>
+  </div>
+</header>
+
+<div class="glass-card dash-table-card">
+  <div class="dash-table-wrap">
+    <table class="dash-table">
+      <thead>
+        <tr>
+          <th>From</th>
+          <th>Subject</th>
+          <th>Received</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for msg in contact_messages %}
+        <tr>
+          <td>
+            <strong>{{ msg.full_name }}</strong>
+            <div style="font-size: 0.78rem; color: var(--text-secondary);">{{ msg.email }}</div>
+          </td>
+          <td>{{ msg.subject }}</td>
+          <td style="white-space: nowrap;">{{ msg.created_at|date:"d M Y, H:i" }}</td>
+          <td>
+            {% if not msg.is_read %}
+              <span class="badge badge--green">Unread</span>
+            {% else %}
+              <span class="badge badge--muted">Read</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{% url 'dashboard:message_detail' msg.pk %}" class="btn btn--secondary btn--sm">Open</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 2.5rem; color: var(--text-secondary);">
+            No messages in this view.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

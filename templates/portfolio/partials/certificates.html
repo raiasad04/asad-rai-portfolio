@@ -1,0 +1,113 @@
+<section id="certificates" class="section" aria-labelledby="certificates-heading">
+  <div class="container">
+    <header class="section-header reveal-item">
+      <span class="section-eyebrow"><i data-lucide="badge-check"></i> Verified Credentials</span>
+      <h2 id="certificates-heading" class="section-title">Certificates &amp; <span class="accent">Gallery</span></h2>
+      <p class="section-subtitle">Original verified certificates with interactive PDF, DOCX, and image previews plus direct verification links.</p>
+    </header>
+
+    {% if certificate_categories %}
+    <div class="filter-bar reveal-item" data-filter-group data-filter-target=".cert-card" role="group" aria-label="Filter certificates by category">
+      <button type="button" class="filter-pill is-active" data-filter-value="all" aria-pressed="true">
+        All ({{ certificates|length }})
+      </button>
+      {% for cat_value, cat_label in certificate_categories %}
+        <button type="button" class="filter-pill" data-filter-value="{{ cat_value }}" aria-pressed="false">{{ cat_label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if certificates %}
+    <div class="certs-grid">
+      {% for cert in certificates %}
+      <article class="glass-card cert-card reveal-item" data-category="{{ cert.category }}">
+        {% if cert.document and cert.document.is_public %}
+        <div
+          class="cert-preview"
+          role="button"
+          tabindex="0"
+          aria-label="Preview {{ cert.title }}"
+          data-doc-view="{% url 'documents:view' cert.document.slug %}"
+          data-doc-download="{% url 'documents:download' cert.document.slug %}"
+          data-doc-title="{{ cert.title }}"
+          data-doc-subtitle="{{ cert.issuing_organization }}{% if cert.credential_id %} &bull; {{ cert.credential_id }}{% endif %}"
+          data-doc-type="{{ cert.document.file_extension|cut:'.' }}"
+        >
+          <span class="badge badge--mono cert-type-badge {% if cert.is_featured %}badge--green{% endif %}">
+            {{ cert.document.file_type_label }}
+          </span>
+          {% if cert.document.preview_image or cert.document.is_image %}
+            <img
+              src="{% url 'documents:preview' cert.document.slug %}"
+              alt="{{ cert.title }} certificate preview"
+              loading="lazy"
+            >
+          {% else %}
+            <div class="cert-preview-fallback" aria-hidden="true">
+              <i data-lucide="file-text" style="width: 44px; height: 44px;"></i>
+            </div>
+          {% endif %}
+          <div class="cert-preview-overlay" aria-hidden="true">
+            <i data-lucide="maximize-2" style="width: 18px; height: 18px;"></i>
+            <span>Open Viewer</span>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="cert-body">
+          <div class="cert-issuer-row">
+            <span class="cert-issuer">{{ cert.issuing_organization }}{% if cert.platform and cert.platform != cert.issuing_organization %} &bull; {{ cert.platform }}{% endif %}</span>
+            {% if cert.issue_date %}
+              <span class="cert-date">{{ cert.issue_date|date:"M Y" }}</span>
+            {% endif %}
+          </div>
+
+          <h3 class="cert-title">{{ cert.title }}</h3>
+
+          <div class="chip-group" style="margin-top: 0; margin-bottom: 0.65rem;">
+            <span class="badge badge--muted">{{ cert.credential_type }}</span>
+            {% if cert.is_featured %}<span class="badge badge--green">Featured</span>{% endif %}
+          </div>
+
+          {% if cert.credential_id %}
+            <p class="cert-cred-id">ID: {{ cert.credential_id }}</p>
+          {% endif %}
+
+          <div class="cert-actions">
+            {% if cert.document and cert.document.is_public %}
+              <button
+                type="button"
+                class="btn btn--primary btn--sm"
+                data-doc-view="{% url 'documents:view' cert.document.slug %}"
+                data-doc-download="{% url 'documents:download' cert.document.slug %}"
+                data-doc-title="{{ cert.title }}"
+                data-doc-subtitle="{{ cert.issuing_organization }}{% if cert.credential_id %} &bull; {{ cert.credential_id }}{% endif %}"
+                data-doc-type="{{ cert.document.file_extension|cut:'.' }}"
+              >
+                <i data-lucide="eye"></i>
+                <span>View</span>
+              </button>
+              <a href="{% url 'documents:download' cert.document.slug %}" class="btn btn--download btn--sm">
+                <i data-lucide="download"></i>
+                <span>Download</span>
+              </a>
+            {% endif %}
+            {% if cert.verification_url %}
+              <a href="{{ cert.verification_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" title="Verify credential externally">
+                <i data-lucide="external-link"></i>
+                <span>Verify</span>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="empty-state reveal-item">
+        <i data-lucide="badge-check"></i>
+        <p>Verified certificates uploaded via the dashboard will appear here automatically.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

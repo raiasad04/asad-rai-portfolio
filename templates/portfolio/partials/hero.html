@@ -1,0 +1,111 @@
+{% load static %}
+<section id="home" class="hero" aria-label="Introduction">
+  <div class="hero-inner">
+    {% if site_settings.availability_status %}
+    <div class="hero-status hero-entrance">
+      {% if site_settings.availability_active %}<span class="status-dot" aria-hidden="true"></span>{% endif %}
+      <span>{{ site_settings.availability_status }}</span>
+      {% if site_settings.public_location %}
+        <span aria-hidden="true" style="color: var(--accent-purple-bright);">&bull;</span>
+        <span style="color: var(--text-secondary);">{{ site_settings.public_location }}</span>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Signature Central Neon-Lit Portrait + Dual Rotating Circular Skills Orbit -->
+    <div id="hero-stage" class="hero-stage hero-entrance">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="orbit-ring orbit-ring--outer" aria-hidden="true"></div>
+      <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
+
+      <!-- Inner Rotating Ring -->
+      <div class="orbit-layer orbit-layer--inner" aria-label="Core technical skills">
+        {% for skill in orbit_skills_inner %}
+        <div class="orbit-node" title="{{ skill.name }} — {{ skill.get_stage_display }}">
+          <span class="orbit-pill-inner" data-accent="{{ skill.accent_color }}">
+            <i data-lucide="{{ skill.icon_name }}"></i>
+            <span>{{ skill.name }}</span>
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Outer Counter-Rotating Ring -->
+      <div class="orbit-layer orbit-layer--outer" aria-label="Complementary technical and professional skills">
+        {% for skill in orbit_skills_outer %}
+        <div class="orbit-node" title="{{ skill.name }} — {{ skill.get_stage_display }}">
+          <span class="orbit-pill-inner" data-accent="{{ skill.accent_color }}">
+            <i data-lucide="{{ skill.icon_name }}"></i>
+            <span>{{ skill.name }}</span>
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Actual Central Portrait -->
+      <div class="hero-portrait-frame">
+        <img
+          src="{% if profile and profile.profile_image %}{{ profile.profile_image.url }}{% else %}{% static 'images/profile-hero.webp' %}{% endif %}"
+          alt="Portrait of {{ profile.full_name|default:'Asad Rai' }}"
+          class="hero-portrait-img"
+          width="320"
+          height="320"
+          fetchpriority="high"
+        >
+      </div>
+    </div>
+
+    <h1 class="hero-name hero-entrance">{{ profile.full_name|default:"Asad Rai" }}</h1>
+    <p class="hero-designation hero-entrance">{{ profile.designation|default:site_settings.brand_tagline }}</p>
+    {% if profile.specialization %}
+      <p class="hero-specialization hero-entrance">{{ profile.specialization }}</p>
+    {% endif %}
+    <p class="hero-intro hero-entrance">
+      {{ profile.hero_introduction|default:"GIS and Remote Sensing graduate exploring spatial technologies, satellite imagery, Python, and AI workflows." }}
+    </p>
+
+    <div class="hero-actions hero-entrance">
+      <a href="#experience" class="btn btn--primary">
+        <i data-lucide="compass"></i>
+        <span>{{ profile.primary_cta_label|default:"View My Experience" }}</span>
+      </a>
+      <a href="#contact" class="btn btn--secondary">
+        <i data-lucide="send"></i>
+        <span>{{ profile.secondary_cta_label|default:"Contact Me" }}</span>
+      </a>
+      {% if profile and profile.cv_document and profile.cv_document.is_public %}
+        <a href="{% url 'documents:download' profile.cv_document.slug %}" class="btn btn--download">
+          <i data-lucide="download"></i>
+          <span>Download CV</span>
+        </a>
+      {% else %}
+        <a href="#certificates" class="btn btn--download">
+          <i data-lucide="badge-check"></i>
+          <span>View Credentials</span>
+        </a>
+      {% endif %}
+    </div>
+
+    {% if social_links %}
+    <div class="hero-socials hero-entrance" aria-label="Professional profiles">
+      {% for link in social_links %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="btn btn--social" aria-label="{{ link.name }}" title="{{ link.name }}">
+          <i data-lucide="{{ link.icon_name }}"></i>
+        </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Compact readable skill pills on small phones where outer ring hides -->
+    <div class="hero-skills-mobile" aria-label="Additional skills">
+      {% for skill in orbit_skills_outer %}
+        <span class="badge {% if skill.accent_color == 'green' %}badge--green{% endif %}">{{ skill.name }}</span>
+      {% endfor %}
+    </div>
+
+    <a href="#experience" class="scroll-cue" aria-label="Scroll to experience section">
+      <span class="scroll-cue-mouse" aria-hidden="true"></span>
+      <span>Scroll</span>
+    </a>
+  </div>
+</section>

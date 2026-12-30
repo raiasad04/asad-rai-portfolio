@@ -1,0 +1,366 @@
+/* ==========================================================================
+   HERO SECTION — Central Neon-Lit Portrait & Dual Circular Skills Orbit
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--navbar-height) + 20px);
+  padding-bottom: 2.5rem;
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Status Pill above orbit */
+.hero-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  padding: 0.3rem 0.9rem;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: rgba(18, 18, 26, 0.78);
+  border: 1px solid rgba(109, 40, 217, 0.38);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 24px -10px var(--accent-purple-glow);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green), 0 0 20px rgba(57, 255, 20, 0.5);
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+/* Orbital Stage surrounding the central portrait */
+.hero-stage {
+  --stage-size: 468px;
+  --inner-radius: 160px;
+  --outer-radius: 222px;
+  --portrait-size: 184px;
+
+  position: relative;
+  width: var(--stage-size);
+  height: var(--stage-size);
+  display: grid;
+  place-items: center;
+  margin-top: -0.35rem;
+  margin-bottom: -0.35rem;
+}
+
+/* Multi-layer ambient purple + neon green glow behind portrait */
+.hero-aura {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(109, 40, 217, 0.42) 0%, rgba(109, 40, 217, 0.14) 36%, transparent 68%),
+    radial-gradient(circle at 62% 32%, rgba(57, 255, 20, 0.16) 0%, transparent 44%);
+  filter: blur(22px);
+  pointer-events: none;
+  animation: auraPulse 6s ease-in-out infinite;
+}
+
+/* Subtle glowing concentric orbit tracks */
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-ring--inner {
+  width: calc(var(--inner-radius) * 2);
+  height: calc(var(--inner-radius) * 2);
+  border: 1px dashed rgba(139, 92, 246, 0.32);
+  box-shadow: inset 0 0 36px rgba(109, 40, 217, 0.08), 0 0 28px rgba(109, 40, 217, 0.12);
+}
+
+.orbit-ring--outer {
+  width: calc(var(--outer-radius) * 2);
+  height: calc(var(--outer-radius) * 2);
+  border: 1px solid rgba(109, 40, 217, 0.2);
+  background: radial-gradient(circle, transparent 66%, rgba(57, 255, 20, 0.025) 100%);
+}
+
+/* Rotating skill layer containers (JS places pills along circumference) */
+.orbit-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  will-change: transform;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.orbit-layer--inner {
+  animation: orbitSpinCW 42s linear infinite;
+}
+
+.orbit-layer--outer {
+  animation: orbitSpinCCW 58s linear infinite;
+}
+
+.hero-stage:hover .orbit-layer,
+.hero-stage:focus-within .orbit-layer {
+  animation-play-state: paused;
+}
+
+.hero-stage:hover .orbit-pill-inner,
+.hero-stage:focus-within .orbit-pill-inner {
+  animation-play-state: paused;
+}
+
+.orbit-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateX(var(--radius, 200px)) rotate(calc(-1 * var(--angle, 0deg)));
+  pointer-events: auto;
+}
+
+/* Counter-rotate each label so text always stays perfectly horizontal & legible */
+.orbit-pill-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.78rem;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: var(--text-primary);
+  background: rgba(14, 14, 22, 0.84);
+  border: 1px solid rgba(109, 40, 217, 0.42);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 18px -6px var(--accent-purple-glow);
+  white-space: nowrap;
+  cursor: default;
+  will-change: transform;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+.orbit-layer--inner .orbit-pill-inner {
+  animation: orbitCounterCW 42s linear infinite;
+}
+
+.orbit-layer--outer .orbit-pill-inner {
+  animation: orbitCounterCCW 58s linear infinite;
+}
+
+.orbit-pill-inner svg,
+.orbit-pill-inner i {
+  width: 13px;
+  height: 13px;
+  color: var(--accent-purple-bright);
+  flex-shrink: 0;
+}
+
+.orbit-pill-inner[data-accent="green"] {
+  border-color: rgba(57, 255, 20, 0.34);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 16px -6px var(--accent-green-glow);
+}
+
+.orbit-pill-inner[data-accent="green"] svg,
+.orbit-pill-inner[data-accent="green"] i {
+  color: var(--accent-green);
+}
+
+.orbit-pill-inner:hover {
+  border-color: var(--accent-green);
+  color: #fff;
+  box-shadow: 0 0 24px -2px var(--accent-purple-glow), 0 0 14px -4px var(--accent-green-glow);
+}
+
+/* Central Portrait Frame — Faded edges & crisp recognizable face */
+.hero-portrait-frame {
+  position: relative;
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  border-radius: 50%;
+  display: grid;
+  place-items: end center;
+  padding: 5px;
+  background: radial-gradient(circle at 50% 25%, rgba(109, 40, 217, 0.45) 0%, rgba(18, 18, 26, 0.72) 60%, rgba(8, 8, 12, 0.92) 100%);
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.48),
+    0 0 0 6px rgba(109, 40, 217, 0.08),
+    0 0 58px -6px rgba(109, 40, 217, 0.65),
+    0 0 28px -10px rgba(57, 255, 20, 0.38);
+  overflow: hidden;
+  z-index: 3;
+  animation: portraitGlow 5.5s ease-in-out infinite;
+}
+
+.hero-portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(from 200deg, var(--accent-purple), var(--accent-purple-bright), var(--accent-green), rgba(109, 40, 217, 0.25), var(--accent-purple));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Bottom soft blend so portrait melts cleanly into obsidian background */
+.hero-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, transparent 56%, rgba(8, 8, 12, 0.62) 96%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-portrait-img {
+  width: 98%;
+  height: 98%;
+  object-fit: cover;
+  object-position: center 10%;
+  position: relative;
+  z-index: 1;
+  filter: contrast(1.04) saturate(1.02);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.1) 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.1) 100%);
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.hero-portrait-frame:hover .hero-portrait-img {
+  transform: scale(1.03);
+}
+
+/* Hero Copy */
+.hero-name {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5.2vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.4rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 68%, #A78BFA 115%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-designation {
+  font-family: var(--font-heading);
+  font-size: clamp(0.98rem, 2vw, 1.2rem);
+  font-weight: 500;
+  color: #DDD6FE;
+  max-width: 760px;
+  margin-bottom: 0.35rem;
+}
+
+.hero-specialization {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-green);
+  margin-bottom: 0.7rem;
+}
+
+.hero-intro {
+  max-width: 650px;
+  font-size: clamp(0.9rem, 1.2vw, 0.96rem);
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+/* CTA Buttons Row */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+/* Social icons row */
+.hero-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+/* Compact skill chips fallback shown on very narrow phones below orbit */
+.hero-skills-mobile {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.48rem;
+  margin-top: 1.5rem;
+}
+
+/* Scroll cue indicator */
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.scroll-cue:hover {
+  color: var(--accent-green);
+}
+
+.scroll-cue-mouse {
+  width: 22px;
+  height: 36px;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-cue-mouse::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}

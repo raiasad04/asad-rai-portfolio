@@ -1,0 +1,55 @@
+{% load static %}
+<div class="navbar-wrapper">
+  <nav class="navbar" aria-label="Primary navigation">
+    <a href="#home" class="nav-brand">
+      <span class="nav-avatar-wrap">
+        <img
+          src="{% if portfolio_profile and portfolio_profile.avatar_image %}{{ portfolio_profile.avatar_image.url }}{% elif portfolio_profile and portfolio_profile.profile_image %}{{ portfolio_profile.profile_image.url }}{% else %}{% static 'images/profile-avatar.webp' %}{% endif %}"
+          alt="{{ portfolio_profile.full_name|default:'Asad Rai' }} profile photo"
+          class="nav-avatar"
+          width="40"
+          height="40"
+        >
+      </span>
+      <span class="nav-brand-text">
+        <span class="nav-brand-name">{{ portfolio_profile.brand_display|default:site_settings.site_name }}</span>
+        <span class="nav-brand-role">GIS &bull; RS &bull; AI</span>
+      </span>
+    </a>
+
+    <ul class="nav-links" role="menubar">
+      <li role="none"><a href="#home" class="nav-link is-active" role="menuitem">Home</a></li>
+      <li role="none"><a href="#experience" class="nav-link" role="menuitem">Experience</a></li>
+      <li role="none"><a href="#internships" class="nav-link" role="menuitem">Internships</a></li>
+      <li role="none"><a href="#achievements" class="nav-link" role="menuitem">Achievements</a></li>
+      <li role="none"><a href="#certificates" class="nav-link" role="menuitem">Certificates</a></li>
+      <li role="none"><a href="#education" class="nav-link" role="menuitem">Education</a></li>
+      <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+    </ul>
+
+    <button
+      type="button"
+      id="nav-toggle"
+      class="nav-toggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <i data-lucide="menu"></i>
+    </button>
+
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  </nav>
+</div>
+
+<div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+  <ul class="mobile-nav-links">
+    <li><a href="#home" class="mobile-nav-link is-active">Home <i data-lucide="arrow-up-right"></i></a></li>
+    <li><a href="#experience" class="mobile-nav-link">Experience <i data-lucide="arrow-up-right"></i></a></li>
+    <li><a href="#internships" class="mobile-nav-link">Internships <i data-lucide="arrow-up-right"></i></a></li>
+    <li><a href="#achievements" class="mobile-nav-link">Achievements <i data-lucide="arrow-up-right"></i></a></li>
+    <li><a href="#certificates" class="mobile-nav-link">Certificates <i data-lucide="arrow-up-right"></i></a></li>
+    <li><a href="#education" class="mobile-nav-link">Education <i data-lucide="arrow-up-right"></i></a></li>
+    <li><a href="#contact" class="mobile-nav-link">Contact <i data-lucide="arrow-up-right"></i></a></li>
+  </ul>
+</div>

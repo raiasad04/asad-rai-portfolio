@@ -1,0 +1,425 @@
+/* ==========================================================================
+   BASE STYLES, AMBIENT BACKDROP, TYPOGRAPHY & REUSABLE GLASS CARDS
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + 28px);
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Subtle architectural dot grid + ambient radial lighting */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% 8%, rgba(109, 40, 217, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 88% 36%, rgba(109, 40, 217, 0.11) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 30% at 10% 72%, rgba(57, 255, 20, 0.045) 0%, transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 0.65rem 1.2rem;
+  background: var(--accent-purple);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+.skip-link:focus {
+  top: 16px;
+  outline: 2px solid var(--accent-green);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Visible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(109, 40, 217, 0.55);
+  color: #fff;
+}
+
+/* Containers & Sections */
+.container {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(82%, 960px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(109, 40, 217, 0.35), transparent);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-green);
+  background: var(--accent-green-soft);
+  border: 1px solid rgba(57, 255, 20, 0.25);
+  border-radius: var(--radius-pill);
+}
+
+.section-eyebrow i,
+.section-eyebrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+}
+
+.section-title .accent {
+  background: linear-gradient(135deg, #F5F5F5 15%, var(--accent-purple-bright) 70%, var(--accent-green) 115%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-subtitle {
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  color: var(--text-secondary);
+}
+
+/* Reusable Glassmorphism Card */
+.glass-card {
+  position: relative;
+  background: var(--bg-card-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgba(139, 92, 246, 0.06) 0%, transparent 40%);
+  opacity: 0.7;
+  transition: opacity var(--transition-base);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card), 0 0 36px -10px var(--accent-purple-glow);
+}
+
+.glass-card:hover::after {
+  opacity: 1;
+}
+
+/* Chips & Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(109, 40, 217, 0.12);
+  color: #DDD6FE;
+  white-space: nowrap;
+}
+
+.badge--green {
+  background: var(--accent-green-soft);
+  border-color: rgba(57, 255, 20, 0.32);
+  color: var(--accent-green);
+}
+
+.badge--mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.badge--muted {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+}
+
+/* Filter Tabs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter-pill {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(18, 18, 26, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  box-shadow: 0 0 18px -6px var(--accent-purple-glow);
+}
+
+.filter-pill.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.65), rgba(109, 40, 217, 0.3));
+  border-color: var(--accent-purple-bright);
+  box-shadow: 0 0 22px -6px var(--accent-purple-glow), inset 0 0 0 1px rgba(57, 255, 20, 0.18);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 2.8rem;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(8, 8, 12, 0.9);
+  position: relative;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-hover);
+  background: var(--bg-card);
+}
+
+.footer-note {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--accent-green);
+}
+
+/* Permanent Floating WhatsApp Button (Bottom-Left) */
+.whatsapp-fab {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 950;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 14, 16, 0.86);
+  border: 1px solid rgba(57, 255, 20, 0.45);
+  color: var(--accent-green);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(57, 255, 20, 0.28);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), color var(--transition-base);
+  animation: fabFloat 4.2s ease-in-out infinite;
+}
+
+.whatsapp-fab svg {
+  width: 26px;
+  height: 26px;
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-4px) scale(1.06);
+  border-color: var(--accent-purple-bright);
+  color: #fff;
+  background: rgba(109, 40, 217, 0.72);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 28px var(--accent-purple-glow), 0 0 14px var(--accent-green-glow);
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-primary);
+  background: rgba(18, 18, 26, 0.94);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.whatsapp-fab:hover .whatsapp-tooltip,
+.whatsapp-fab:focus-visible .whatsapp-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Custom Toast Notification */
+.toast-region {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: min(380px, calc(100vw - 48px));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1.05rem;
+  background: rgba(18, 18, 26, 0.94);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-green);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.toast--error {
+  border-left-color: var(--status-danger);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(18, 18, 26, 0.45);
+  color: var(--text-secondary);
+}
+
+.empty-state i,
+.empty-state svg {
+  width: 34px;
+  height: 34px;
+  color: var(--accent-purple-bright);
+  margin: 0 auto 0.8rem;
+}

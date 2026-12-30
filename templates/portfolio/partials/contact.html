@@ -1,0 +1,109 @@
+<section id="contact" class="section" aria-labelledby="contact-heading">
+  <div class="container">
+    <header class="section-header reveal-item">
+      <span class="section-eyebrow"><i data-lucide="mail"></i> Get In Touch</span>
+      <h2 id="contact-heading" class="section-title">Let's <span class="accent">Connect</span></h2>
+      <p class="section-subtitle">Available for professional opportunities, geospatial collaborations, research inquiries, and conversations.</p>
+    </header>
+
+    <div class="contact-grid">
+      <!-- Contact Info Panel -->
+      <aside class="glass-card contact-info-card reveal-item">
+        <h3 class="contact-info-title">Direct Channels</h3>
+        <p class="contact-info-text">
+          Send a message using the secure form or reach out through any active channel configured below.
+        </p>
+
+        <div class="contact-channels">
+          <div class="contact-channel">
+            <span class="channel-icon" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+            <div>
+              <div class="channel-label">Location</div>
+              <div class="channel-value">{{ site_settings.public_location|default:"Pakistan" }}</div>
+            </div>
+          </div>
+
+          {% if site_settings.contact_email %}
+          <a href="mailto:{{ site_settings.contact_email }}" class="contact-channel">
+            <span class="channel-icon" aria-hidden="true"><i data-lucide="mail"></i></span>
+            <div>
+              <div class="channel-label">Email</div>
+              <div class="channel-value">{{ site_settings.contact_email }}</div>
+            </div>
+          </a>
+          {% else %}
+          <div class="contact-channel">
+            <span class="channel-icon" aria-hidden="true"><i data-lucide="mail"></i></span>
+            <div>
+              <div class="channel-label">Email</div>
+              <div class="channel-value" style="color: var(--text-secondary);">Configurable in Admin Settings</div>
+            </div>
+          </div>
+          {% endif %}
+
+          {% if site_settings.whatsapp_url %}
+          <a href="{{ site_settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="contact-channel">
+            <span class="channel-icon" aria-hidden="true"><i data-lucide="message-circle"></i></span>
+            <div>
+              <div class="channel-label">WhatsApp</div>
+              <div class="channel-value">+{{ site_settings.whatsapp_number }}</div>
+            </div>
+          </a>
+          {% endif %}
+        </div>
+
+        {% if social_links %}
+        <div class="chip-group" style="gap: 0.65rem;">
+          {% for link in social_links %}
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+              <i data-lucide="{{ link.icon_name }}"></i>
+              <span>{{ link.name }}</span>
+            </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </aside>
+
+      <!-- Validated Contact Form -->
+      <div class="glass-card contact-form-card reveal-item">
+        <form id="portfolio-contact-form" class="contact-form" method="post" action="{% url 'contact:submit' %}" novalidate>
+          {% csrf_token %}
+
+          <!-- Anti-spam honeypot field -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="id_website">Leave blank</label>
+            {{ contact_form.website }}
+          </div>
+
+          <div id="contact-alert" class="form-alert" role="alert" hidden></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ contact_form.full_name.id_for_label }}" class="form-label">Full Name *</label>
+              {{ contact_form.full_name }}
+            </div>
+            <div class="form-group">
+              <label for="{{ contact_form.email.id_for_label }}" class="form-label">Email Address *</label>
+              {{ contact_form.email }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="{{ contact_form.subject.id_for_label }}" class="form-label">Subject *</label>
+            {{ contact_form.subject }}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ contact_form.message.id_for_label }}" class="form-label">Message *</label>
+            {{ contact_form.message }}
+          </div>
+
+          <button id="contact-submit-btn" type="submit" class="btn btn--primary" style="justify-self: start;">
+            <i data-lucide="send"></i>
+            <span>Send Message</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,88 @@
+<section id="education" class="section" aria-labelledby="education-heading">
+  <div class="container">
+    <header class="section-header reveal-item">
+      <span class="section-eyebrow"><i data-lucide="graduation-cap"></i> Academic Foundation</span>
+      <h2 id="education-heading" class="section-title">Academic <span class="accent">Education</span></h2>
+      <p class="section-subtitle">Formal qualifications and core subject areas supporting geospatial analysis and computing.</p>
+    </header>
+
+    {% if educations %}
+    <div class="timeline">
+      <div class="timeline-progress" aria-hidden="true"></div>
+      {% for edu in educations %}
+      <article class="timeline-item reveal-item">
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <div class="glass-card timeline-card">
+          <div class="timeline-top">
+            <div>
+              <h3 class="timeline-role">{{ edu.degree_title }}</h3>
+              <p class="timeline-org">
+                <i data-lucide="landmark"></i>
+                <span>{% if edu.institution %}{{ edu.institution }}{% else %}Institution editable via Admin Dashboard{% endif %}</span>
+                {% if edu.department %}
+                  <span style="color: var(--text-muted);">&bull; {{ edu.department }}</span>
+                {% endif %}
+              </p>
+            </div>
+            <div class="timeline-meta">
+              <span class="badge badge--mono">{{ edu.period_display }}</span>
+              {% if edu.grade_or_cgpa %}
+                <span class="badge badge--green">{{ edu.grade_or_cgpa }}</span>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if edu.subjects_list %}
+            <h4 class="timeline-subheading">Core Subject Areas Studied</h4>
+            <div class="chip-group" style="margin-top: 0.45rem;">
+              {% for subject in edu.subjects_list %}
+                <span class="badge badge--muted">{{ subject }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if edu.achievements_list %}
+            <h4 class="timeline-subheading">Academic Highlights</h4>
+            <ul class="timeline-list">
+              {% for item in edu.achievements_list %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if edu.degree_document and edu.degree_document.is_public or edu.supporting_document and edu.supporting_document.is_public %}
+            <div class="card-actions">
+              {% if edu.degree_document and edu.degree_document.is_public %}
+                <button
+                  type="button"
+                  class="btn btn--outline btn--sm"
+                  data-doc-view="{% url 'documents:view' edu.degree_document.slug %}"
+                  data-doc-download="{% url 'documents:download' edu.degree_document.slug %}"
+                  data-doc-title="{{ edu.degree_document.title }}"
+                  data-doc-subtitle="{{ edu.institution }}"
+                  data-doc-type="{{ edu.degree_document.file_extension|cut:'.' }}"
+                >
+                  <i data-lucide="eye"></i>
+                  <span>View Degree</span>
+                </button>
+              {% endif %}
+              {% if edu.supporting_document and edu.supporting_document.is_public %}
+                <a href="{% url 'documents:download' edu.supporting_document.slug %}" class="btn btn--download btn--sm">
+                  <i data-lucide="download"></i>
+                  <span>Transcript / Document</span>
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="empty-state reveal-item">
+        <i data-lucide="graduation-cap"></i>
+        <p>Education entries can be added and updated anytime from the Admin Dashboard.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

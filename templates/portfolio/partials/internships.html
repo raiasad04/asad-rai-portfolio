@@ -1,0 +1,90 @@
+<section id="internships" class="section" aria-labelledby="internships-heading">
+  <div class="container">
+    <header class="section-header reveal-item">
+      <span class="section-eyebrow"><i data-lucide="compass"></i> Practical Exposure</span>
+      <h2 id="internships-heading" class="section-title">Verified <span class="accent">Internships</span></h2>
+      <p class="section-subtitle">Structured institutional training and real-world research internships supported by official records.</p>
+    </header>
+
+    {% if internship_categories|length > 1 %}
+    <div class="filter-bar reveal-item" data-filter-group data-filter-target=".internship-card" role="group" aria-label="Filter internships">
+      <button type="button" class="filter-pill is-active" data-filter-value="all" aria-pressed="true">All Internships</button>
+      {% for cat_value, cat_label in internship_categories %}
+        <button type="button" class="filter-pill" data-filter-value="{{ cat_value }}" aria-pressed="false">{{ cat_label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if internships %}
+    <div class="internships-grid">
+      {% for intern in internships %}
+      <article class="glass-card internship-card reveal-item" data-category="{{ intern.category }}">
+        <div class="internship-header">
+          {% if intern.organization_logo %}
+            <img src="{{ intern.organization_logo.url }}" alt="{{ intern.organization }} logo" class="internship-logo">
+          {% else %}
+            <div class="internship-icon-box" aria-hidden="true">
+              <i data-lucide="shield-check"></i>
+            </div>
+          {% endif %}
+          <div class="timeline-meta" style="justify-content: flex-end;">
+            {% if intern.verification_status == 'verified' %}
+              <span class="badge badge--green"><i data-lucide="badge-check" style="width:13px;height:13px;"></i> Verified</span>
+            {% endif %}
+            <span class="badge badge--mono">{{ intern.date_range_display }}</span>
+          </div>
+        </div>
+
+        <h3 class="internship-title">{{ intern.title }}</h3>
+        <p class="internship-org">{{ intern.organization }}{% if intern.location %} &bull; {{ intern.location }}{% endif %}</p>
+
+        {% if intern.duration_label or intern.reference_number %}
+        <div class="chip-group" style="margin-top: 0; margin-bottom: 0.8rem;">
+          {% if intern.duration_label %}<span class="badge badge--muted">{{ intern.duration_label }}</span>{% endif %}
+          {% if intern.reference_number %}<span class="badge badge--mono">{{ intern.reference_number }}</span>{% endif %}
+        </div>
+        {% endif %}
+
+        {% if intern.description %}
+          <p class="internship-desc">{{ intern.description }}</p>
+        {% endif %}
+
+        {% if intern.skills_list %}
+        <div class="chip-group" aria-label="Skills gained">
+          {% for skill_tag in intern.skills_list %}
+            <span class="badge">{{ skill_tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if intern.certificate_document and intern.certificate_document.is_public %}
+        <div class="card-actions">
+          <button
+            type="button"
+            class="btn btn--primary btn--sm"
+            data-doc-view="{% url 'documents:view' intern.certificate_document.slug %}"
+            data-doc-download="{% url 'documents:download' intern.certificate_document.slug %}"
+            data-doc-title="{{ intern.title }}"
+            data-doc-subtitle="{{ intern.organization }} {% if intern.reference_number %}&bull; {{ intern.reference_number }}{% endif %}"
+            data-doc-type="{{ intern.certificate_document.file_extension|cut:'.' }}"
+          >
+            <i data-lucide="eye"></i>
+            <span>View Certificate</span>
+          </button>
+          <a href="{% url 'documents:download' intern.certificate_document.slug %}" class="btn btn--download btn--sm">
+            <i data-lucide="download"></i>
+            <span>Download</span>
+          </a>
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="empty-state reveal-item">
+        <i data-lucide="compass"></i>
+        <p>Verified internship records will appear here once published from the dashboard.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

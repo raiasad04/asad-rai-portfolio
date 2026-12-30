@@ -1,0 +1,31 @@
+# Render.com Blueprint for one-click Django + PostgreSQL deployment
+databases:
+  - name: asad-rai-portfolio-db
+    databaseName: portfolio_db
+    user: portfolio_user
+    plan: free
+
+services:
+  - type: web
+    name: asad-rai-portfolio
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
+    startCommand: gunicorn config.wsgi:application -c gunicorn.conf.py
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_ENV
+        value: production
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: asad-rai-portfolio-db
+          property: connectionString
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: SITE_URL
+        sync: false
